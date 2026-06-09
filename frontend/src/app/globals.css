@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: oklch(0.12 0.02 260);
+  --color-foreground: oklch(0.98 0.01 260);
+  --color-primary-600: oklch(0.6 0.25 20); /* Emergency Red */
+  --color-secondary-600: oklch(0.7 0.2 200); /* Tech Cyan */
+  --color-accent-600: oklch(0.8 0.2 140); /* Success Green */
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl shadow-2xl;
+  }
+  
+  .glass-nav {
+    @apply bg-black/40 backdrop-blur-xl border-b border-white/10;
+  }
+  
+  .neon-glow-red {
+    box-shadow: 0 0 20px oklch(0.6 0.25 20 / 0.3);
+  }
+  
+  .neon-glow-cyan {
+    box-shadow: 0 0 20px oklch(0.7 0.2 200 / 0.3);
+  }
+  
+  .neon-text-red {
+    text-shadow: 0 0 10px oklch(0.6 0.25 20 / 0.5);
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 hover:bg-white/5 text-gray-400 hover:text-white;
+  }
+
+  .sidebar-link-active {
+    @apply bg-white/10 text-white border border-white/10 shadow-lg;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/20;
+}
